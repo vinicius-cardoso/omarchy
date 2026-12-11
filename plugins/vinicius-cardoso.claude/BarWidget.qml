@@ -86,8 +86,16 @@ BarWidget {
     root.hasLimits = !!l && Array.isArray(l.windows) && l.windows.length > 0
     if (l) {
       root.plan = String(l.plan || "")
+      // A window whose reset time has passed is empty until Omarchy fetches
+      // fresh limits, the same as its own Agents widget shows it.
       root.windows = (l.windows || []).map(function(w) {
-        return { label: String(w.label || ""), percent: Math.max(0, Math.min(1, Number(w.percent) || 0)), resetsAt: String(w.resetsAt || "") }
+        var resetsAt = String(w.resetsAt || "")
+        var expired = Date.parse(resetsAt) <= root.now
+        return {
+          label: String(w.label || ""),
+          percent: expired ? 0 : Math.max(0, Math.min(1, Number(w.percent) || 0)),
+          resetsAt: resetsAt
+        }
       })
       root.stale = l.stale === true
       root.note = String(l.note || "")
