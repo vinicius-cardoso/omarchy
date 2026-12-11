@@ -27,7 +27,9 @@ Omarchy does not load symlinked plugins, so the script copies them. Run it again
 
 ### System Monitor (`vinicius-cardoso.sysmon`)
 
-![bar](plugins/vinicius-cardoso.sysmon/bar.png)
+![The widget in the bar](plugins/vinicius-cardoso.sysmon/bar.png)
+
+<img src="plugins/vinicius-cardoso.sysmon/card.png" alt="The detail card opened from the bar" width="304">
 
 CPU and GPU temperature in the bar. **Left-click** opens a card with:
 
