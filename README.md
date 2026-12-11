@@ -21,7 +21,7 @@ cd omarchy
 ./install.sh --remove vinicius-cardoso.sysmon
 ```
 
-Omarchy does not load symlinked plugins, so the script copies them. Run it again after a change to update the installed copy.
+Omarchy does not load symlinked plugins, so the script copies them. Run it again after a change to update the installed copy. The running shell keeps the code it first loaded for a plugin, so when an installed plugin changed the script restarts the shell (`omarchy restart shell`).
 
 ## Plugins
 

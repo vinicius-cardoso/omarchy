@@ -20,9 +20,17 @@ remove() {
   echo "removed $id"
 }
 
+# The running shell keeps the code it first loaded for a plugin, even after
+# a reload, so an update only takes effect once the shell restarts.
+restart_needed=0
+
 install_one() {
   local src="$1" id
   id="$(jq -r .id "$src/manifest.json")"
+  if [[ -d "$dest/$id" ]] && ! diff -rq "$src" "$dest/$id" >/dev/null; then
+    restart_needed=1
+  fi
+  rm -rf "${dest:?}/$id"
   mkdir -p "$dest/$id"
   cp -r "$src/." "$dest/$id/"
   omarchy plugin validate "$dest/$id"
@@ -46,3 +54,8 @@ for src in "$repo"/plugins/*/; do
   [[ -n "${1:-}" && "$(basename "$src")" != "$1" ]] && continue
   install_one "${src%/}"
 done
+
+if (( restart_needed )); then
+  echo "restarting the Omarchy shell to load the updated code"
+  omarchy restart shell >/dev/null 2>&1
+fi
