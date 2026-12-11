@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vinicius-cardoso.btc",
+  "name": "Bitcoin",
+  "version": "1.0.0",
+  "author": "vinicius-cardoso",
+  "description": "Bitcoin price in US dollars, with performance, moving averages and all-time high on click",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Bitcoin",
+    "description": "BTC/USD price from Kraken's public API, details on click",
+    "category": "Finance",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

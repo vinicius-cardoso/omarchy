@@ -1,0 +1,18 @@
+{
+  "tooltip": "Uso do Claude — clique para ver detalhes",
+  "title": "Claude",
+  "plan": "Plano %1",
+  "session": "Sessão de 5 horas",
+  "weekly": "Semana",
+  "resetsIn": "Reinicia em %1 · %2",
+  "resetsNow": "Reiniciando agora",
+  "today": "Hoje",
+  "prompts": "Prompts",
+  "tokens": "Tokens",
+  "sessions": { "one": "%1 sessão em execução", "other": "%1 sessões em execução" },
+  "noSessions": "Nenhuma sessão do Claude Code em execução",
+  "noData": "Ainda sem dados de uso. Mantenha o widget Agents do Omarchy na barra para que ele atualize.",
+  "updated": "Atualizado há %1",
+  "stale": "Os limites podem estar desatualizados",
+  "hint": "Clique com o botão direito para atualizar"
+}

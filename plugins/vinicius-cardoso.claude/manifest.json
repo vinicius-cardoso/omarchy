@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vinicius-cardoso.claude",
+  "name": "Claude Usage",
+  "version": "1.0.0",
+  "author": "vinicius-cardoso",
+  "description": "Claude 5-hour and weekly usage, reset times and running Claude Code sessions",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Claude Usage",
+    "description": "Claude plan usage in the bar, resets and running sessions on click",
+    "category": "AI",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
