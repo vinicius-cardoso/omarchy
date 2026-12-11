@@ -12,14 +12,16 @@ BarWidget {
 
   readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
-  readonly property color upColor: Commons.Color.accent
-  // Some themes make every color a shade of one hue, red included. When the
-  // theme's red is hard to tell from its accent, losses use the plain text
-  // color so they still read differently from gains.
-  readonly property color downColor: similar(Commons.Color.urgent, Commons.Color.accent) ? root.fg : Commons.Color.urgent
+  // Gains in green, losses in red. The theme's own accent and red are used
+  // when they really are green and red; some themes make every color a shade
+  // of one hue (red included), and then a plain green or red stands in.
+  readonly property color upColor: isHue(Commons.Color.accent, 0.20, 0.46) ? Commons.Color.accent : "#5fd38d"
+  readonly property color downColor: isHue(Commons.Color.urgent, 0.95, 1.0) || isHue(Commons.Color.urgent, 0.0, 0.04) ? Commons.Color.urgent : "#ff6b6b"
 
-  function similar(a, b) {
-    return Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) < 0.45
+  // Hue in turns (0 = red, 1/3 = green); greys have no hue.
+  function isHue(c, from, to) {
+    var h = c.hslHue
+    return c.hslSaturation > 0.25 && h >= from && h <= to
   }
 
   property bool popupOpen: false
