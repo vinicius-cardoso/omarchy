@@ -62,9 +62,9 @@ BarWidget {
   }
 
   function resetText(iso, fmt) {
+    // No reset time means no window is open: the next prompt starts one.
     var t = Date.parse(iso)
-    if (!isFinite(t)) return ""
-    if (t <= now) return strings.t("resetsNow")
+    if (!isFinite(t) || t <= now) return strings.t("idle")
     var when = Qt.locale(Commons.I18n.formatLocale).toString(new Date(t), fmt)
     return strings.t("resetsIn").arg(duration(t - now)).arg(when)
   }

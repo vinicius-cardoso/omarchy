@@ -5,7 +5,7 @@
   "session": "5-hour session",
   "weekly": "Week",
   "resetsIn": "Resets in %1 · %2",
-  "resetsNow": "Reset — a new window starts with your next prompt",
+  "idle": "Not started — the next prompt starts a new window",
   "today": "Today",
   "prompts": "Prompts",
   "tokens": "Tokens",

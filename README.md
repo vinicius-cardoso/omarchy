@@ -44,6 +44,8 @@ Strings are in English and Portuguese and follow Omarchy's language setting.
 
 ### Claude Usage (`vinicius-cardoso.claude`)
 
+<img src="plugins/vinicius-cardoso.claude/card.png" alt="The Claude Usage card opened from the bar" width="302">
+
 Claude plan usage in the bar: `󰙴 28% · 15%  󰆍 3` is the 5-hour session, the week, and the Claude Code sessions running. **Left-click** opens a card with:
 
 - the 5-hour and weekly meters, each with how long until it resets and the reset time

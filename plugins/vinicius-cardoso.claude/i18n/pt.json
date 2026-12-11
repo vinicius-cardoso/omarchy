@@ -5,7 +5,7 @@
   "session": "Sessão de 5 horas",
   "weekly": "Semana",
   "resetsIn": "Reinicia em %1 · %2",
-  "resetsNow": "Reiniciado — uma nova janela começa no próximo prompt",
+  "idle": "Não iniciada — o próximo prompt abre uma nova janela",
   "today": "Hoje",
   "prompts": "Prompts",
   "tokens": "Tokens",
