@@ -13,7 +13,14 @@ BarWidget {
   readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
   readonly property color upColor: Commons.Color.accent
-  readonly property color downColor: Commons.Color.urgent
+  // Some themes make every color a shade of one hue, red included. When the
+  // theme's red is hard to tell from its accent, losses use the plain text
+  // color so they still read differently from gains.
+  readonly property color downColor: similar(Commons.Color.urgent, Commons.Color.accent) ? root.fg : Commons.Color.urgent
+
+  function similar(a, b) {
+    return Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) < 0.45
+  }
 
   property bool popupOpen: false
   function close() { popupOpen = false }

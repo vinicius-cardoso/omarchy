@@ -58,6 +58,8 @@ It makes no network requests and never reads your Claude credentials. The limits
 
 ### Bitcoin (`vinicius-cardoso.btc`)
 
+<img src="plugins/vinicius-cardoso.btc/card.png" alt="The Bitcoin card opened from the bar" width="301">
+
 BTC/USD price and 24h change in the bar. **Left-click** opens a card with:
 
 - the price, its 24h range and volume
@@ -65,6 +67,6 @@ BTC/USD price and 24h change in the bar. **Left-click** opens a card with:
 - the 50-day, 200-day and 200-week moving averages and how far the price is from each
 - the all-time high, how far below it the price is, the 52-week range, and sats per dollar
 
-**Right-click** refreshes.
+**Right-click** refreshes. Gains use the theme's accent and losses its red; in a theme whose red is a shade of its accent, losses use the plain text color instead.
 
 **Network:** it calls Kraken's public market data API (`https://api.kraken.com/0/public/`, no account or key): the price every minute and the history every 30 minutes, only while the bar is on screen and the session is unlocked. Requests time out after 10 seconds and responses over 2 MB are refused. To stop it, take the widget off the bar with `./install.sh --remove vinicius-cardoso.btc`.
