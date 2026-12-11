@@ -1,0 +1,15 @@
+{
+  "tooltip": "CPU e GPU — clique para ver detalhes",
+  "cpu": "CPU",
+  "gpu": "GPU",
+  "usage": "Uso",
+  "temperature": "Temperatura",
+  "clock": "Clock",
+  "clockPeak": "Núcleo mais rápido",
+  "ram": "RAM",
+  "memClock": "Clock da memória",
+  "power": "Consumo",
+  "vram": "VRAM",
+  "fan": "Ventoinha",
+  "hint": "Clique com o botão direito para abrir o btop"
+}

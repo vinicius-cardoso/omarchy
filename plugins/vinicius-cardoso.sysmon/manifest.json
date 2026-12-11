@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vinicius-cardoso.sysmon",
+  "name": "System Monitor",
+  "version": "1.0.0",
+  "author": "vinicius-cardoso",
+  "description": "CPU and GPU temperature, clock, usage, power and memory in the bar",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "System Monitor",
+    "description": "CPU and GPU temperature in the bar, details on click",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
